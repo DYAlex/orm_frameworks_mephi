@@ -1,0 +1,46 @@
+package dyalex.mephy.orm_frameworks.service;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
+import dyalex.mephy.orm_frameworks.entity.Profile;
+import dyalex.mephy.orm_frameworks.entity.User;
+import dyalex.mephy.orm_frameworks.exception.DuplicateEntityException;
+import dyalex.mephy.orm_frameworks.exception.EntityNotFoundException;
+import dyalex.mephy.orm_frameworks.repository.ProfileRepository;
+import dyalex.mephy.orm_frameworks.repository.UserRepository;
+
+@Service
+@RequiredArgsConstructor
+public class ProfileService {
+    private final ProfileRepository profileRepository;
+    private final UserRepository userRepository;
+
+    public Profile getProfileById(Long id) {
+        return profileRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Profile with id " + id + " not found"));
+    }
+
+    public Profile createProfile(Profile profile) {
+        Long userId = profile.getUser().getId();
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new EntityNotFoundException("User with id " + userId + " not found"));
+
+        profile.setUser(user);
+
+        try {
+            return profileRepository.save(profile);
+        } catch (DataIntegrityViolationException ex) {
+            throw new DuplicateEntityException("Profile for this user already exists.");
+        }
+    }
+
+    public Profile updateProfile(Long id, Profile profileDetails) {
+        Profile profile = getProfileById(id);
+        profile.setBio(profileDetails.getBio());
+        profile.setAvatarUrl(profileDetails.getAvatarUrl());
+        profile.setContactInfo(profileDetails.getContactInfo());
+        return profileRepository.save(profile);
+    }
+}

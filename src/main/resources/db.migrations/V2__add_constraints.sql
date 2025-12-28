@@ -1,0 +1,52 @@
+-- Индексы для ускорения запросов
+CREATE INDEX idx_user_role_id ON app_user(role_id);
+CREATE INDEX idx_course_instructor_id ON course(instructor_id);
+CREATE INDEX idx_course_category_id ON course(category_id);
+CREATE INDEX idx_module_course_id ON course_module(course_id);
+CREATE INDEX idx_lesson_module_id ON lesson(module_id);
+CREATE INDEX idx_assignment_lesson_id ON assignment(lesson_id);
+CREATE INDEX idx_submission_assignment_id ON assignment_submission(assignment_id);
+CREATE INDEX idx_submission_student_id ON assignment_submission(student_id);
+CREATE INDEX idx_question_quiz_id ON question(quiz_id);
+CREATE INDEX idx_answer_option_question_id ON answer_option(question_id);
+CREATE INDEX idx_enrollment_student_id ON enrollment(student_id);
+CREATE INDEX idx_enrollment_course_id ON enrollment(course_id);
+CREATE INDEX idx_review_course_id ON course_review(course_id);
+
+-- Комментарии к таблицам (опционально, но полезно)
+COMMENT ON TABLE enrollment IS 'Связь многие-ко-многим между студентами и курсами';
+COMMENT ON TABLE assignment_submission IS 'Решения заданий с защитой от повторных отправок';
+COMMENT ON TABLE quiz_submission IS 'Результаты прохождения тестов';
+
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_users_role ON users(role);
+CREATE INDEX idx_profiles_user_id ON profiles(user_id);
+CREATE INDEX idx_courses_teacher_id ON courses(teacher_id);
+CREATE INDEX idx_courses_category_id ON courses(category_id);
+CREATE INDEX idx_courses_start_date ON courses(start_date);
+CREATE INDEX idx_modules_course_id ON modules(course_id);
+CREATE INDEX idx_modules_order ON modules(course_id, order_index);
+CREATE INDEX idx_lessons_module_id ON lessons(module_id);
+CREATE INDEX idx_assignments_lesson_id ON assignments(lesson_id);
+CREATE INDEX idx_assignments_due_date ON assignments(due_date);
+CREATE INDEX idx_submissions_assignment_id ON submissions(assignment_id);
+CREATE INDEX idx_submissions_student_id ON submissions(student_id);
+CREATE INDEX idx_submissions_submitted_at ON submissions(submitted_at);
+CREATE INDEX idx_tags_name ON tags(name);
+CREATE INDEX idx_course_tag_course ON course_tag(course_id);
+CREATE INDEX idx_course_tag_tag ON course_tag(tag_id);
+CREATE INDEX idx_reviews_course_id ON course_reviews(course_id);
+CREATE INDEX idx_reviews_student_id ON course_reviews(student_id);
+CREATE INDEX idx_reviews_rating ON course_reviews(rating);
+CREATE INDEX idx_reviews_created_at ON course_reviews(created_at);
+CREATE INDEX idx_enrollments_user_id ON enrollments(user_id);
+CREATE INDEX idx_enrollments_course_id ON enrollments(course_id);
+CREATE INDEX idx_enrollments_status ON enrollments(status);
+CREATE INDEX idx_enrollments_enroll_date ON enrollments(enroll_date);
+CREATE INDEX idx_quizzes_module_id ON quizzes(module_id);
+CREATE INDEX idx_questions_quiz_id ON questions(quiz_id);
+CREATE INDEX idx_answer_options_question_id ON answer_options(question_id);
+CREATE INDEX idx_answer_options_is_correct ON answer_options(question_id, is_correct);
+CREATE INDEX idx_quiz_submissions_quiz_id ON quiz_submissions(quiz_id);
+CREATE INDEX idx_quiz_submissions_student_id ON quiz_submissions(student_id);
+CREATE INDEX idx_quiz_submissions_taken_at ON quiz_submissions(taken_at);
